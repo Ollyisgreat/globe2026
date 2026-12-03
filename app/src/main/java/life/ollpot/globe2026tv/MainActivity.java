@@ -47,7 +47,7 @@ import java.util.Locale;
 import java.util.Set;
 
 /**
- * Full-screen TV app: Miss Universe TV.
+ * Full-screen TV app: Miss Charm TV / Miss Universe TV (one build per pageant).
  *
  * The TV page (app/src/main/assets) is served at https://<HOST>/__tv/
  * straight from the APK, so it runs on the judging site's own origin: it can read

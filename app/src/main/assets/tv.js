@@ -1,4 +1,4 @@
-/* Miss Universe TV — YouTube on the left, live judging scoreboard on the right.
+/* Pageant TV (Miss Charm / Miss Universe) — YouTube on the left, live judging scoreboard on the right.
  *
  * The page is served by the Android app at https://globe2026.ollpot.life/__tv/
  * (from the APK's assets), so it shares an origin with the judging site and
@@ -527,7 +527,7 @@
     if (voteBusy || !voteQueue.length) return;
     var v = voteQueue.shift(), el = $('vote');
     voteBusy = true;
-    // With an announcer (Miss Universe), she pops into the corner and the vote is her speech bubble.
+    // With an announcer (Miss Universe only), she pops into the corner and the vote is her speech bubble.
     el.innerHTML = P.announcer ? '<img class="ann" src="' + esc(P.announcer.img) + '" alt=""><div class="bubble">' + voteHtml(v) + '</div>' : voteHtml(v);
     el.classList.toggle('announce', !!P.announcer);
     el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');

@@ -1,4 +1,4 @@
-name: Build Miss Universe TV APK
+name: Build Firestick APKs
 
 on:
   push:
@@ -21,24 +21,29 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Build APK
+      - name: Build APKs
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleRelease
-          cp app/build/outputs/apk/release/app-release.apk MissUniverseTV.apk
+          ./gradlew --no-daemon assembleCharmRelease assembleUniverseRelease
+          cp app/build/outputs/apk/charm/release/app-charm-release.apk MissCharmTV.apk
+          cp app/build/outputs/apk/universe/release/app-universe-release.apk MissUniverseTV.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: MissUniverseTV
-          path: MissUniverseTV.apk
+          name: PageantTV
+          path: |
+            MissCharmTV.apk
+            MissUniverseTV.apk
 
       - name: Publish as the latest release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
-          name: Miss Universe TV 1.0.${{ github.run_number }}
+          name: Pageant TV 1.0.${{ github.run_number }}
           body: |
-            Install on the Firestick with the Downloader app using:
-            https://github.com/${{ github.repository }}/releases/latest/download/MissUniverseTV.apk
-          files: MissUniverseTV.apk
+            Miss Charm TV:    https://github.com/${{ github.repository }}/releases/latest/download/MissCharmTV.apk
+            Miss Universe TV: https://github.com/${{ github.repository }}/releases/latest/download/MissUniverseTV.apk
+          files: |
+            MissCharmTV.apk
+            MissUniverseTV.apk
           make_latest: true

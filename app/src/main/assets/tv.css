@@ -1,5 +1,5 @@
-/* Miss Universe TV — black and gold (theme-universe block at the end overrides the
-   base colours), matching the judging desk.
+/* Pageant TV — one stylesheet for every app. The base colours are the original
+   red/black; each app adds a theme block at the end (theme-universe, theme-charm).
    1rem = 1% of the screen width, so everything scales with the TV. */
 
 :root{
@@ -233,3 +233,13 @@ html.theme-universe{--bg:#0a0a0b;--bg-2:#131214;--bg-3:#1a191b;--bg-4:#242226;--
 .theme-universe .panel-head{flex-direction:column;align-items:flex-start;gap:.8rem}
 .theme-universe .lead img{box-shadow:0 0 0 .15rem #0a0a0b,0 0 0 .3rem var(--red)}
 .theme-universe .vote img{box-shadow:0 0 0 .15rem #0a0a0b,0 0 0 .3rem var(--red)}
+
+/* ---------- Miss Charm theme: burgundy and gold, like the judging desk ---------- */
+html.theme-charm{--bg:#1c0307;--bg-2:#2a050b;--bg-3:#360a12;--bg-4:#45111b;--red:#c9a45c;--red-rgb:201,164,92;--red-hi:#dcbb78;--red-700:#9c7a3c;--red-300:#e8d3a6;--on-red:#2a050b;
+  --text:#fbf1ea;--text-2:#e6cdb8;--muted:#c09a94;--line:rgba(201,164,92,.24);--line-strong:rgba(201,164,92,.5);--gold:#f3e8d0}
+.theme-charm .b-live,.theme-charm .btn.primary,.theme-charm .cb.pp,.theme-charm .recap-bar,.theme-charm .vs.ten,.theme-charm .rc-vs.ten{color:var(--on-red)}
+.theme-charm .b-live i{background:var(--on-red)}
+.theme-charm .b-live.off{color:var(--muted)}
+.theme-charm .b-head img{width:4.2rem;height:4.2rem;background:none;padding:0;box-shadow:0 0 1.2rem rgba(201,164,92,.35)}
+.theme-charm .panel-head img{width:7rem;height:7rem;background:none;padding:0}
+.theme-charm .lead img,.theme-charm .vote img{box-shadow:0 0 0 .15rem #1c0307,0 0 0 .3rem var(--red)}
