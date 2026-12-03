@@ -233,17 +233,24 @@
   var events = store.get('events', []);
   var currentId = store.get('current', null);
 
-  // Built-in shows from config.js. Added once on first launch (or after an
-  // update), skipping any the user already has; they can be edited or deleted.
+  // Built-in shows from config.js. Each one is added once (on first launch, or
+  // after an update that brings a new one), skipping any video the user already
+  // has. They can be edited or deleted, and a deleted one doesn't come back.
   var BUILT_IN = P.builtIn || [];
-  if (!store.get('builtInAdded', false)) {
-    BUILT_IN.forEach(function (b) {
-      if (events.some(function (e) { return e.videoId === b.videoId; })) return;
-      events.push({ id: b.id, name: b.name, url: 'https://www.youtube.com/live/' + b.videoId, videoId: b.videoId });
-    });
+  var seenBuiltIn = store.get('builtInSeen', []);
+  var addedBuiltIn = false;
+  BUILT_IN.forEach(function (b) {
+    if (seenBuiltIn.indexOf(b.id) >= 0) return;
+    seenBuiltIn.push(b.id);
+    if (events.some(function (e) { return e.videoId === b.videoId; })) return;
+    events.push({ id: b.id, name: b.name, url: 'https://www.youtube.com/watch?v=' + b.videoId, videoId: b.videoId });
+    addedBuiltIn = true;
+  });
+  if (addedBuiltIn) {
     if (!currentId && events.length) currentId = events[0].id;
-    store.set('events', events); store.set('current', currentId); store.set('builtInAdded', true);
+    store.set('events', events); store.set('current', currentId);
   }
+  store.set('builtInSeen', seenBuiltIn);
   function currentEvent() {
     for (var i = 0; i < events.length; i++) if (events[i].id === currentId) return events[i];
     return events[0] || null;
